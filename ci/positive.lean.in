@@ -1,0 +1,41 @@
+import RaizLiteral
+
+set_option autoImplicit false
+open Finset Sauer Sauer.Roots Sauer.Small Sauer.Switches
+variable {α β : Type*} [DecidableEq α] [DecidableEq β]
+variable {E : α → Finset β} {G P Q : Finset α} {B D Z X Y : Finset β}
+
+/- C1. An unconditional threshold of two branch vertices. -/
+example (g : Graph E G B D) (z : Branches E G D Z)
+    (bound : Z.card ≤ 2) : Weak E G 0 :=
+  few_wke g z (.inl bound)
+
+/- C2. Three centres require at most one edge. -/
+example (g : Graph E G B D) (z : Branches E G D Z)
+    (eq : Z.card = 3) (edges : (zone E G Z).card ≤ 1) : Weak E G 0 :=
+  few_wke g z (.inr ⟨eq,edges⟩)
+
+/- C3. Independent centres give the quarter allowance. -/
+example (g : Graph E G B D) (z : Branches E G D Z) (sp : Sparse E G Z) :
+    Weak E G (Z.card/4) :=
+  theorem_one g z (.inl sp)
+
+/- C4. The paid set X pays full price, not half. -/
+example {K : Finset (Finset β)} (g : Graph E G B D)
+    (c : Controls E G D X Y Z id K) :
+    Weak E G (X.card + (Y.card + Z.card)/2) :=
+  theorem_two g c
+
+/- C5. The refined result uses two matching hypotheses. -/
+example {K : Finset (Finset β)} (g : Graph E G B D) (c : Controls E G D X Y Z id K)
+    (p : P ⊆ zone E G (X ∪ Z)) (i : Light.Match E P)
+    (q : Q ⊆ zone E G X) (j : Light.Match E Q) :
+    Weak E G (((X ∪ Z).card - P.card + (X.card - Q.card) + Y.card)/2) :=
+  theorem_two_refined g c p i q j
+
+/- C6. The decomposition bound has coefficient one for the extremal number. -/
+example (r : ℕ) (h : 2 ≤ r) (n : ℕ) (H : Finset (Finset (Fin n)))
+    (sch : FewSchedule r (simplices H r)) (g : H.IsUniform r) :
+    ∃ D : Finset (Finset (Fin n)), H.IsCompleteHypergraphDecomposition r D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber n r (r+1) :=
+  erdos_719_few_branches r h n H sch g

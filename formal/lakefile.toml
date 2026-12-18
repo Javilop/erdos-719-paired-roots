@@ -1,0 +1,12 @@
+name = "sauer719"
+version = "1.0.0"
+defaultTargets = ["Sauer719"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Sauer719"
+roots = ["Audit", "Base", "Contacts", "Decomposition", "Divisions", "LightPair", "LinkAssign", "LinkCore", "LinkEnd", "LinkFraction", "LinkLoad", "LinkMarks", "LinkOrigin", "LinkPhase", "LinkPrices", "LinkSchedule", "Packing", "RaizAdjacent", "RaizArity", "RaizBipartite", "RaizBlocks", "RaizBox", "RaizBranches", "RaizBudget", "RaizCharges", "RaizClasses", "RaizClosure", "RaizColour", "RaizConflict", "RaizCoord", "RaizCross", "RaizCycles", "RaizDelete", "RaizEdge", "RaizEnds", "RaizExchange", "RaizExtend", "RaizFault", "RaizForest", "RaizGlue", "RaizGraph", "RaizHall", "RaizHeads", "RaizHereditary", "RaizKonig", "RaizLayout", "RaizLeaf", "RaizLeaves", "RaizLeft", "RaizLink", "RaizLiteral", "RaizMarks", "RaizMates", "RaizNeighbours", "RaizOne", "RaizOrders", "RaizOrient", "RaizPassages", "RaizPath", "RaizPeel", "RaizPlan", "RaizPrivate", "RaizQuarter", "RaizReduction", "RaizReps", "RaizResidual", "RaizRight", "RaizRoute", "RaizRows", "RaizSaved", "RaizSchedule", "RaizSelection", "RaizShape", "RaizSigns", "RaizSmall", "RaizSparse", "RaizSplit", "RaizStatement", "RaizStrict", "RaizTags", "RaizTheorem", "RaizTicketPair", "RaizTickets", "RaizTight", "RaizViews", "RaizWitness", "Statement"]

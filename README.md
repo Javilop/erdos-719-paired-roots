@@ -2,7 +2,7 @@
 
 Javi Lopez · 18 December 2026
 
-[Article](paper.pdf) · [LaTeX source](paper.tex) · [Checks](checks/README.md) · [Erdős Problem 719](https://www.erdosproblems.com/719)
+[Article](paper.pdf) · [LaTeX source](paper.tex) · [Lean 4](LEAN.md) · [Checks](checks/README.md) · [Erdős Problem 719](https://www.erdosproblems.com/719)
 
 Take a finite simple graph *G*. Keep its vertices of degree at least three, with all edges between them, to form *H*. Measure degrees again, this time in *H*.
 
@@ -31,7 +31,7 @@ Corollary 3 gives a full face cover and packing for set families admitting succe
 
 ## Verification
 
-The [article](paper.pdf) contains the general proofs. From the repository root with Python 3.10 or later, run
+The [article](paper.pdf) contains the general proofs. The [Lean 4 supplement](LEAN.md) proves both graph theorems, the refined inequality of Section 9, Corollary 3 and the decomposition under its link hypothesis. The article gives the complexity argument and illustrative examples. From the repository root with Python 3.10 or later, run
 
 ```sh
 shasum -a 256 -c SHA256SUMS
