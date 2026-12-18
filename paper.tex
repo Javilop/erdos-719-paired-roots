@@ -1,0 +1,609 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Paired roots in graph links},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\linespread{1.16}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-paired-roots}{\texttt{github.com/Javilop/erdos-719-paired-roots}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\ifodd#1\relax\newpage\else\par\medskip\fi\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Paired roots in graph links\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+In a graph $G$, let $H$ be induced by the vertices of degree at least
+three. If at most two vertices on the odd cycles of $H$ have degree at least
+three in $H$, we find a matching $M$ and at most $|M|$ vertices meeting
+every edge of $G$ outside $M$. The construction compares two choices of
+roots in an auxiliary multigraph. Each choice supplies a cover for one
+graph and a matching for the other. We prove a quantitative version and
+apply it to the Erdős--Sauer decomposition problem on a class of inputs.
+
+\sect{1}{The two degree tests}
+Throughout, $G$ is a finite simple graph. Write $\tau$ for the vertex
+cover number, $\nu$ for the matching number, and put
+\[
+  w(G)=\min_{M\text{ matching in }G}\bigl(\tau(G-M)-|M|\bigr).
+\]
+Here $G-M$ deletes only the edges in $M$. In Puleo's terminology
+\cite[Definition~4.1]{puleo}, $G$ is \emph{weak König--Egerváry} (WKE)
+if $w(G)\le0$. A matching and a cover of the edges outside it that
+certify this inequality form a witness.
+
+Put $D=\{x:d_G(x)\ge3\}$ and $H=G[D]$. A vertex outside $D$ is
+\emph{light}. Write $L$ for the vertices in $D$ with a light neighbor.
+Call $x$ a \emph{branch vertex} if $d_H(x)\ge3$.
+
+\heading{Theorem 1}
+Let $b$ count the distinct branch vertices on odd cycles of $H$.
+If $b\le2$, or if $b=3$ and the three vertices span at most one edge,
+then $G$ is WKE. For arbitrary $b$, if those $b$ vertices are pairwise
+nonadjacent then $w(G)\le\lfloor b/4\rfloor$. Both bounds admit
+polynomial constructions.
+
+\newsec{2}{A quantitative bound}
+Take disjoint $X\subseteq D$, $Y\subseteq L$ and any $Z\subseteq D$.
+Choose pairwise disjoint groups of two or three vertices in
+$L\ol(X\cup Y)$. Suppose every odd cycle of $H-(X\cup Y)$
+contains an entire group of size three, or an entire group of size
+two together with a vertex of $Z$.
+
+\heading{Theorem 2}
+Under these hypotheses,
+\[
+           w(G)\ \le\ |X|+\left\lfloor\frac{|Y|+|Z|}{2}\right\rfloor .
+\]
+Given such sets and groups, a matching and cover attaining the
+stated bound or better can be constructed in polynomial time.
+
+\newsec{3}{Marks and two roots}
+\heading{Proof of Theorem 2}
+Mark an independent set $I$ of light vertices and put $A=V(G)\ol I$.
+For now take any such $I$. On $A$ form a multigraph $B$ with one edge
+labelled $i$ joining the two neighbors of each degree-two mark $i$.
+For a degree-one mark use a loop at its neighbor. Ignore isolated
+marks. Labels distinguish parallel edges.
+
+Define two subsets $R,S$ of $A$ component by component in $B$.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item In a component containing a cycle put no vertex in either set.
+Loops and pairs of parallel edges count as cycles.
+\item Place each isolated vertex in \emph{both} $R$ and $S$.
+\item In each tree with at least two vertices choose two distinct leaves.
+Put one in $R$ and the other in $S$. Their order will be chosen later.
+\end{itemize}
+In particular $|A\ol R|=|A\ol S|$. For each of the two orders
+$(U,V)=(R,S),(S,R)$ we now construct a matching $M_0$ between $I$
+and $A\ol V$, saturating $A\ol V$, such that
+\[
+  \text{every edge of $G$ from $I$ to $U$ belongs to $M_0$.} \tag{1}
+\]
+In each component containing a cycle take a spanning tree and one
+additional edge. Orient the unique cycle cyclically and the attached
+trees outwards. For a loop its vertex is the head. In a tree component
+orient all edges away from its vertex in $V$. Match each head to the
+mark labelling the edge pointing to it. Each vertex of $A\ol V$ is
+a head exactly once. A vertex of $U$ is either isolated in $B$ or a
+leaf distinct from the chosen root in $V$. In the latter case its
+only edge points to it. This proves~(1).
+
+\newsec{4}{Crossing the two choices}
+Suppose for each $U=R,S$ we have a vertex cover $C_U$ and a matching
+$N_U$ of the \emph{whole} graph $G[U]$. For the order $(U,V)$ take
+\[
+              C=(A\ol U)\cup C_U,\qquad M=M_0\cup N_V .
+\]
+The two matchings use disjoint vertices. The only possible unpaid
+edges go from $I$ to $U$, so~(1) puts them in $M$. The costs of
+$A\ol U$ and $M_0$ cancel. Adding the two resulting bounds gives
+\[
+       2w(G)\ \le\
+       \bigl(|C_R|-|N_R|\bigr)+\bigl(|C_S|-|N_S|\bigr).             \tag{2}
+\]
+The better order suffices. We next choose the marks and the leaves'
+order so that the right side is at most $2|X|+|Y|+|Z|$.
+
+\newsec{5}{The two uses of a choice}
+Call a vertex in $D$ \emph{served} if it has a neighbor in $I$.
+Choose $I$ maximal among independent sets of light vertices and such
+that replacing one mark by one unmarked light vertex, preserving
+independence, cannot increase the number served. Start with any
+maximal such set. After each improving exchange add marks greedily
+to restore maximality. Adding marks preserves service, so there are
+at most $|D|$ exchanges.
+
+Every light vertex in $A$ now has degree at most one in $G[A]$.
+For $x\in L$ say that $x$ is \emph{protected on side $U$} if $x$
+is absent from $U$ or has a light neighbor of degree one in $G[U]$.
+If $x$ is served, it is nonisolated in $B$. Unless it is a chosen
+leaf it is absent on both sides. A chosen leaf is absent on one
+side, determined by the order of its two roots.
+
+Now take an unserved $y\in L$ and any light neighbor $v$ of $y$.
+By maximality $v$ has a marked neighbor $u$. Its only neighbors
+are $y,u$, so replacing $u$ by $v$ gains $y$ and is legal. The
+exchange must lose some vertex $z$ in $D$. Thus $u$ has neighbors
+$v,z$, and $u$ is the only marked neighbor of $z$.
+\begin{center}
+\begin{tikzpicture}[x=1.38cm,y=1cm, every node/.style={font=\small}]
+\draw[ink,semithick] (0,0)--(3,0);
+\foreach \x/\name in {0/y,1/v,2/u,3/z}{
+\node[above] at (\x,.08) {$\name$};}
+\foreach \x in {0,3}{\fill[ink] (\x,0) circle (2.3pt);}
+\draw[fill=white,ink,semithick] (1,0) circle (2.5pt);
+\fill[sea] (2,0) circle (2.9pt);
+\node[below] at (0,-.08) {unserved};
+\node[below] at (2,-.08) {mark};
+\node[below] at (3,-.08) {served};
+\draw[sea,thick,->] (3.8,0)--(4.5,0);
+\draw[ink,semithick] (5.15,0)--(7.15,0);
+\draw[fill=white,ink,semithick] (5.15,0) circle (2.5pt);
+\fill[ink] (7.15,0) circle (2.3pt);
+\node[above] at (5.15,.08) {$v$};
+\node[above] at (7.15,.08) {$z$};
+\node[above,sea] at (6.15,.01) {$u$};
+\node[below] at (6.15,-.08) {component in $B$};
+\end{tikzpicture}
+\end{center}
+In $B$ the edge $vz$ labelled $u$ forms a component by itself.
+The vertex $y$ is isolated in $B$, hence present on both sides.
+On the side omitting $z$, the vertex $v$ is present and has $y$
+as its only neighbor. Thus the same choice protects both $z$ and $y$.
+
+\newsec{6}{A bound on occurrences}
+Each nontrivial tree gives a binary variable ordering its roots.
+Every vertex in $L$ either has automatic protection on both sides
+or has a designated side of protection given by one variable, with
+the two possible orders interchanging the sides. We call such a
+choice of side a literal. For unserved vertices fix just one path
+as above.
+
+Each variable occurs at most twice, counting repetitions.
+Normally only its two chosen leaves can use it. If an unserved
+vertex uses it, the component is precisely $vz$ as above. Only $z$
+is a leaf in $D$, and $v$ has only one neighbor other than $u$, so
+only one unserved vertex can use this variable.
+
+\newsec{7}{Choosing all the orders at once}
+Discard groups containing a vertex with automatic protection.
+In each remaining triple we want protection of at least one vertex
+on each side. In each remaining pair we require protection of at
+least one vertex on side $S$.
+
+\heading{Triples}
+Start with the forest of variables and no edges. Process the triples
+in any order. For each triple join the variables of two of its
+occurrences in different components and require their literals to
+specify opposite sides.
+
+To see that this is possible, consider a component with $t$ variables.
+The $t-1$ forest edges already use $2(t-1)$ occurrences out of
+at most $2t$. At most two unused occurrences therefore belong to it.
+The three occurrences of the next triple cannot all be there.
+This argument includes triples with a repeated variable.
+
+The forest constraints can all be satisfied. Choose one variable in
+each component, then propagate along the tree. Reversing every
+variable in a component reverses all its literals and preserves
+the constraints.
+
+\heading{Pairs}
+Join each pair to the forest components containing its occurrences.
+A collection of $q$ pairs accounts for $2q$ occurrences, and each
+component supplies at most two of them by the same count. By Hall's
+theorem we can assign each pair a distinct incident component.
+Reverse that component if necessary to make one assigned literal
+specify $S$. This proves both requirements simultaneously.
+
+\newsec{8}{Covers and matchings on the roots}
+In each $G[U]$ delete and pay for the vertices of $X$ that are present.
+For each vertex of $Y$ with a literal, delete and pay for it if
+present on the side opposite to its designated side. Also delete
+and pay for $Z$ on side $R$ only. The total number of payments over
+both sides is at most $2|X|+|Y|+|Z|$.
+
+On each side, each protected vertex still present has a light leaf
+neighbor since we deleted only vertices of $D$. Choose one such
+leaf per protected vertex. These edges form a matching, as the leaves
+have degree one and the protected endpoints are in $D$. Add them to
+$N_U$, put the protected endpoints into $C_U$ and remove both endpoints.
+
+Any surviving odd cycle lies in $H-(X\cup Y)$, since light vertices
+in $A$ had degree at most one. The triple alternative is impossible since each triple lost a vertex
+on both sides. In the other case $Z$ was deleted on side $R$ and
+the pair lost a vertex on side $S$. Thus no odd cycle survives.
+By König's theorem each remaining graph has a matching and cover
+of equal size. Add these to $N_U,C_U$, including the initial
+payments in $C_U$. This proves the claimed bound by~(2) and
+integrality. All steps use polynomial time.\hfill$\square$
+
+\newsec{9}{Two refinements}
+We will use two details of the proof. First, Section~7 allows
+one extra group of size one, disjoint from all other groups,
+with its vertex in $L$ and a prescribed side of protection.
+Indeed, a collection of $q$ pairs and the singleton needs $q+1$
+distinct components. Its $2q+1$ occurrences meet at least that many,
+so Hall's condition still holds. Automatic protection needs no
+assignment.
+
+Second, put $f(W)=|W|-\nu(G[W])$. The bound in Theorem~2 improves to
+\[
+  w(G)\ \le\ \left\lfloor
+    \frac{f(X)+f(X\cup Z)+|Y|}{2}\right\rfloor .
+\]
+For $W=X\cup Z$ on side $R$, and $W=X$ on side $S$, take a maximum
+matching of $G[W]$. Include in $N_U$ all its edges having both ends
+on side $U$. These edges use vertices removed in the initial payment,
+so the rest of $N_U$ stays disjoint from them. Every omitted matching
+edge saves a payment at a distinct absent endpoint. The contribution
+of $W$ to $|C_U|-|N_U|$ is therefore at most $f(W)$. The payments
+for $Y$ cost at most $|Y|$ over the two sides. Apply~(2).
+
+\newsec{10}{The paths between branch vertices}
+\heading{Proof of Theorem 1}
+Let $Z$ consist of the $b$ branch vertices on odd cycles of $H$.
+Each other vertex on such a cycle has degree two in $H$ and
+therefore belongs to $L$.
+
+An odd cycle missing $Z$ is a component of $H$. Choose a group
+of three of its vertices. Cut every other odd cycle at the vertices
+in $Z$ into paths with internal vertices of degree two in $H$.
+The ends may coincide when the cycle meets $Z$ just once.
+Use each distinct path only once, identifying the two directions.
+Two paths sharing an internal vertex coincide, since both directions
+are forced up to the first vertex of $Z$.
+
+Each of the cut cycles contains an odd path. On each odd path of
+length at least five choose three internal vertices as a group.
+On an odd path of length three take the two internal vertices as
+a group. These groups are disjoint. In particular, if $|Z|\le1$,
+no path has length one and Theorem~2 applies with $X=Y=\varnothing$.
+
+The construction can simply include all odd paths of the indicated
+lengths with ends in $Z$ and internal vertices of degree two in $H$,
+even if they occur on no odd cycle. We treat two adjacent branch
+vertices in Section~11, independent $Z$ in Sections~12--15, and
+three vertices spanning one edge at the end of Section~15.
+
+\newsec{11}{Two adjacent branch vertices}
+Suppose $Z=\{a,d\}$ with $ad$ an edge. Require triples to be protected on both
+sides and pairs on $S$, as in Section~7. In $G[R]-Z$, every odd
+cycle has a triple. In $G[S]-ad$, every odd cycle has a triple
+or a pair. Here $G[S]-ad$ deletes the edge if present. Neither deletion can destroy a required light leaf at
+a surviving vertex. Thus both graphs admit a matching and cover
+of equal size, by the peeling argument of Section~8.
+
+If $Z$ meets $L$, choose one vertex of $Z\cap L$ and additionally
+require its protection on $S$, by the singleton rule. This also
+destroys every odd cycle through the edge $ad$ on side $S$.
+We obtain $\tau(G[S])=\nu(G[S])$. On side $R$ paying for $Z$
+costs at most one unit beyond a matching, by Section~9 with
+$f(Z)=1$. This proves the claim by~(2).
+
+Otherwise both $a,d$ have no light neighbors, hence are isolated in
+$B$ and belong to both $R$ and $S$. Take
+\[
+  p=\nu(G[R]-Z)=\tau(G[R]-Z),\qquad
+  q=\nu(G[S]-ad)=\tau(G[S]-ad).
+\]
+If $p+2\le q$, cover $G[R]$ by paying for the two vertices of $Z$
+and the $p$ vertices covering the rest. Use the matching of size
+$q$ on side $S$ in Section~4.
+
+If $q\le p+1$, cover $G[S]-ad$ at cost $q$ and use a matching of
+size $p$ in $G[R]-Z$ together with the edge $ad$. The only extra
+edge exempted from the cover is precisely the edge added to the
+matching. This again gives a witness.
+
+\newsec{12}{Independent branch vertices on odd cycles}
+Now suppose $Z$ is independent. We may first remove any four distinct vertices $z,u,v,y$ with the
+path $zuvy$, the edge $zy$, and $d_G(u)=d_G(v)=2$. Pay $z,y$
+and match $zy,uv$. This meets every edge incident to the removed
+vertices except possibly $uv$, which is in the matching. Combine
+with a matching and cover on the induced remainder at no increase
+in their difference. The sets $D$ and $Z$ can only shrink under
+vertex deletion. Thus we may induct on the order and assume no
+such configuration. This preliminary reduction applies also when
+$|Z|=3$ and $Z$ spans one edge.
+
+We refine the choice of sides. This time we want to protect every
+pair on \emph{both} sides where possible. When a cycle of constraints
+prevents this, we will use a leaf at one of the branch vertices.
+
+\newsec{13}{The pair constraints}
+Ignore groups with automatic protection. Make a multigraph on the
+variables, one edge per pair requiring its two literals to specify
+opposite sides. A repeated variable gives a loop. The maximum degree
+is two by Section~6. Each cycle component uses all the occurrences
+of its variables, so none of them occurs in a triple.
+
+On a cycle, if the two occurrences at each variable specify opposite
+sides, the constraints are consistent. Orient the cycle and have
+the tail occurrence of each edge specify $R$ and the head occurrence
+$S$. Thus on any inconsistent cycle some variable has two occurrences
+specifying the same side. These must come from the path $zuvy$
+of Section~5 with $z$ served and $y$ unserved. A loop of this kind
+would put $z,y$ in one pair. Such pairs use consecutive internal
+vertices of a path of length three, so $zy$ would be an edge,
+excluded by Section~12.
+
+If this $y$ has a second light neighbor $v'$, use it instead of $v$
+to define its literal. Section~5 supplies the component $v'z'$
+of $B$ labelled by a mark $u'$. This is a different variable.
+The only other possible occurrence of it is at $z'$, since the only
+neighbor of $v'$ besides $u'$ is $y$. Its degree in the constraint
+multigraph before the change is at most one. Reassigning the occurrence
+of $y$ therefore joins the broken cycle to a different path component,
+possibly a single vertex, and creates no cycle. Repeat until each
+same-side variable on each inconsistent cycle has its unserved
+vertex adjacent to just one light vertex.
+
+\newsec{14}{Prescribing the single failed constraint}
+On each remaining inconsistent cycle choose such a variable, with
+vertices $z,y$ as above. Remove any one pair constraint on this
+cycle. The remaining path admits exactly two assignments, related by
+reversing all variables. Both must give equal sides on the removed
+pair by inconsistency. Choose the assignment giving $S$ on this pair.
+In particular, if we remove the constraint for either of the pairs
+containing $z$ or $y$, then both $z$ and $y$ specify $S$, since their
+literals agree. The partner in the other pair specifies $R$.
+
+Solve consistent cycles as prescribed by their constraints.
+On the remaining variables the pair constraints form a forest.
+Start Section~7 with this forest, extending it by the triples.
+The same count applies since each edge uses exactly two occurrences.
+No remaining triple involves a cycle variable. Thus every pair has protection
+on $S$, and every triple has protection on both sides.
+
+\newsec{15}{Two choices of where to leave a failure}
+Every odd cycle of $H$ contains a group, since $Z$ is independent.
+The graph on $S$ therefore has equal cover and matching numbers
+by Section~8. We will apply~(2) twice. Keep the same choice of
+$z,y$ on each inconsistent cycle for both applications.
+
+The neighbors in $H$ of each chosen $y$ are its partner in the pair
+and one vertex $c(y)$ of $Z$. Indeed, $y$ is internal on a path of
+length three from Section~10. Put $Z_0=\{c(y)\}$, taken over the
+inconsistent cycles, counting distinct vertices only.
+
+\heading{Fail at the pair containing $y$}
+Use Section~14 with this choice on every inconsistent cycle.
+On side $R$, delete and pay for $Z_0$. Every surviving odd cycle
+would have to contain a group that fails to have protection on $R$.
+Each such group contains a chosen $y$, and an odd cycle through
+$y$ must use both its neighbors in $H$, including $c(y)$.
+This is impossible. Peeling the protected vertices with their leaves
+and using König's theorem as in Section~8 gives
+\[
+            \tau(G[R])-\nu(G[R])\le |Z_0|.
+\]
+
+\heading{Fail at the pair containing $z$}
+Use this choice throughout instead, with new root sets $R,S$.
+Each chosen $y$ belongs to both sides, since it is isolated in $B$.
+Its only light neighbor $v$ lies on $S$ and not on $R$, since
+$z$ specifies protection on $S$ and is therefore absent there.
+The partner of $y$ now specifies $R$.
+
+Peel the protected vertices on $R$ with their light leaves.
+The partner of each $y$ is gone and $y$ itself stays, since
+it is in $D$ and has no light neighbor on this side.
+Each remaining $c\in Z_0$ thus has a leaf $y$ with $c(y)=c$.
+Choose one such leaf per remaining $c$, add the edges $cy$ to the
+matching, pay the vertices $c$ and remove the matched vertices.
+
+Pay for the remaining vertices of $Z$. Every odd cycle avoiding
+$Z$ had a protected triple, so the remaining graph is bipartite.
+Consequently
+\[
+            \tau(G[R])-\nu(G[R])\le b-|Z_0|.
+\]
+Together the two applications of~(2) yield
+$2w(G)\le\min\{|Z_0|,b-|Z_0|\}\le b/2$, proving the result.
+Each reassignment destroys a cycle, and all operations are polynomial.
+
+\heading{Three vertices spanning one edge}
+Finally let $Z=\{a,d,c\}$ with just the edge $ad$. Use Sections~12--14,
+choosing the failed pair on each inconsistent cycle to lie outside
+the triangles at $c$ whenever possible. A triangle at $c$ here means a
+triangle whose other two vertices have degree two in $H$. Any pair
+on it consists of those two vertices. If all pairs of a constraint
+cycle come from these triangles, fail at $z$ as above to obtain a
+leaf at $c$ on $R$ whenever $c$ survives.
+
+Thus $G[R]-\{a,d\}$ admits a matching and cover of equal size.
+Indeed its only possible odd cycles after ordinary peeling are
+triangles at $c$ with a failed pair, in which case $c$ itself
+can be peeled. Also $G[S]-ad$ has equal cover and matching numbers
+since all pairs are protected on $S$. If a vertex of $\{a,d\}$
+belongs to $L$, require its protection on $S$ too. Its variable,
+if needed, is outside the cycle components by the occurrence bound,
+so we can flip its final forest component. Section~11 now applies
+verbatim with $\{a,d\}$ in place of $Z$.\hfill$\square$
+
+\newpage\sect{16}{Lifting a witness}
+Let $\F$ be any finite family of distinct $k$-sets, $k\ge3$.
+A packing repeats no $(k-1)$-face. At a $(k-2)$-set $A$ the link
+graph has edges $e$ disjoint from $A$ with $A\cup e\in\F$.
+Take a union of components of this graph with at least one edge
+and a WKE witness $(M,C)$ in that union.
+
+Use the link reduction of~\cite{puleo,link,light}.
+Pack $A\cup e$ for $e\in M$ and buy the faces
+\[
+ \{A\cup\{x\}:x\in C\}\ \cup\
+ \{(A\ol\{a\})\cup e:a\in A,\ e\in M\}.
+\]
+This is a packing since two matched edges are disjoint.
+The cost is at most $(k-1)|M|$. The first set covers all members
+represented by the chosen components except possibly the packed
+ones. The second covers those too, as $A$ is nonempty.
+
+Every member sharing a face with a packed member is covered. For a
+shared face containing $A$, its link edge is in a chosen component
+because it meets a matching edge. Otherwise the shared face is in
+the second set. The residual family therefore admits the addition
+of this packing to any of its packings.
+
+\par\medskip\sect{17}{The decomposition consequence}
+\heading{Corollary 3}
+Suppose $\F$ can be emptied by steps choosing a component with
+edges in a current graph link and deleting the members represented
+by its edges. Require in each chosen component that $b\le2$, or
+that $b=3$ with at most one edge among those three vertices. Then $\F$ admits a packing of size $p$ and a full
+cover by at most $(k-1)p$ faces.
+
+\heading{Proof}
+The link hypotheses pass to subgraphs since $D$, the branch vertices
+and the odd cycles can only decrease. After extra deletions in
+Section~16 a later chosen component may split but its remainder is
+still a union of components satisfying the bound together. Skip
+empty remainders and combine the witnesses.\hfill$\square$
+
+In particular, in any family minimal under deletion of members
+violating this full cover bound, every component with edges in
+every graph link has at least three branch vertices on odd cycles
+of its $H$. If there are exactly three, they must span at least two edges.
+Otherwise a single step and minimality suffice.
+
+For a simple $r$-uniform hypergraph on $n$ vertices with $h$ edges,
+$r\ge2$, take $\F$ to be its complete $(r+1)$-sets. Under the
+hypothesis of Corollary~3, deleting the cover leaves no such set.
+The packed simplices and the unused edges as singletons give the
+decomposition in Erdős Problem~719~\cite{er,bloom} since
+\[
+                 h-rp\ \le\ \ex_r(n,\K).
+\]
+This application is restricted to the specified class of inputs.
+
+
+
+\newpage\sect{18}{Example and context}
+\heading{Example}
+Identify one vertex $c$ of a pentagon with one vertex of each of
+$m\ge1$ triangles, otherwise disjoint. Pair the consecutive vertices
+away from $c$ on each cycle, giving two pairs on the pentagon and
+one per triangle. For each pair add a new vertex adjacent just to
+its two endpoints. The original cycles form $H$ and $c$ is its only
+branch vertex. The graph is WKE although
+\[
+  \tau(G)-\nu(G)\ \ge\ 2(m+2)-\lfloor(3m+7)/2\rfloor .
+\]
+Indeed, the added vertices give $m+2$ vertex-disjoint triangles,
+and the order is $3m+7$. The ordinary cover gap is unbounded.
+
+Puleo~\cite[Lemma~4.4 and Proposition~4.8]{puleo} uses WKE in
+triangle reductions and proves it for graphs without odd cycles
+longer than three. Tsujimura~\cite[Lemma~4.1]{tsu} gives a
+test for graphs with all degrees between two and four and at most
+two vertices of each of degrees three and four. Kandasamy~\cite[Lemma~3.1]{kan}
+treats connected subcubic links of minimum degree two up to order
+ten with two exceptions. Bipartite $H$ suffices by~\cite[Theorem~2]{light}.
+The family above admits pentagons and arbitrarily many
+vertices of degree three.
+
+\par\medskip\sect{19}{Finding the relevant branch vertices}
+For completeness, one need not enumerate the odd cycles in
+Theorem~1. A vertex of $H$ is on an odd cycle precisely when it
+belongs to a nonbipartite block of $H$. Indeed, a cycle lies in
+a block. Conversely take an odd cycle in a nonbipartite block.
+From any other vertex of that block there are two paths to
+distinct vertices of the cycle, disjoint apart from their starting
+vertex and meeting the cycle only at their ends, by the fan lemma
+for a $2$-connected graph. The two arcs between these ends have
+opposite parities. One of them completes the paths to an odd
+cycle through the starting vertex.
+
+Compute the blocks and test them for bipartiteness, counting
+each branch vertex in the union only once. The paths used in
+Section~10 can be found by following chains with internal vertices
+of degree two. This avoids any dependence on the number of cycles
+through the branch vertices.
+
+
+
+\newpage\sect{20}{Verification}
+The source and finite checks for Theorem~2 and the lift are at
+\begin{center}
+\repo
+\end{center}
+Run \texttt{python3 -B checks/verify.py} from the root.
+The checks include all $32\,768$ labelled graphs on six vertices,
+with a separate exact computation of $w$, as well as $120$ systems
+of paired pentagons, the family of Section~18 and variants of it,
+$5240$ lifted witnesses, and $18$ negative controls.
+The general proofs, including the branch-vertex arguments, are
+independent of these finite tests.
+
+\heading{Authorship}
+Javi Lopez directed the research with extensive assistance
+from OpenAI Codex in discovery, mathematics, programming, checks,
+drafting and revision.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{10pt}
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{kan} A. Kandasamy.
+\href{https://arxiv.org/abs/2610.15269}{Tuza's conjecture for graphs of maximum degree at most 10}.
+arXiv:2610.15269.
+\bibitem{light} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-light-faces/blob/ba46f3c15018534f3b8c7406700d13b82cc99d59/paper.pdf}{One light face per member}.
+18 December 2026. Sections~2, 8--9 and 11.
+\bibitem{puleo} G. J. Puleo.
+\href{https://arxiv.org/abs/1308.2211}{Tuza's conjecture for graphs with maximum average degree less than 7}.
+European Journal of Combinatorics \textbf{49} (2015), 134--152.
+\href{https://doi.org/10.1016/j.ejc.2015.03.006}{doi:10.1016/j.ejc.2015.03.006}.
+\bibitem{tsu} Y. Tsujimura.
+\href{https://arxiv.org/abs/2611.11128}{Triangle-overlap cores and density bounds for Tuza's conjecture}.
+arXiv:2611.11128.
+\end{thebibliography}
+\endgroup
+\end{document}

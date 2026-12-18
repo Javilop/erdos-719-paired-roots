@@ -1,0 +1,9 @@
+order 6, exact comparisons: 32768
+high graph of maximum degree at most two: 20014
+zero allowance: 20014 sharp allowance: 6154
+local exchanges: 750 unserved: 720
+three-set links: 4960 four-set links: 280
+nonempty residuals: 1560
+two pentagons: 120 forest edges: 240
+bouquets: 8 local, 8 crossed, component matches: 72 flips: 55
+negative controls rejected for the expected reason: 18
